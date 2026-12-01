@@ -27,12 +27,12 @@ public class DriveController extends Command {
 
     @Override
     public void execute() {
-        this.drive = drive.withVelocityX(1);
+        this.drive = drive.withVelocityX(-1);
         this.drivetrain.setControl(drive); 
 
         counter++;
 
-        System.out.println("Moving Forwards");
+        // System.out.println("Moving Forwards");
     }
 
     @Override
@@ -40,11 +40,11 @@ public class DriveController extends Command {
         this.drive = drive.withVelocityX(0);
         this.drivetrain.setControl(drive); 
 
-        System.out.println("Stopping with flag: " + interrupted);
+        // System.out.println("Stopping with flag: " + interrupted);
     }
 
     @Override
     public boolean isFinished() {
-        return counter>100;
+        return counter>305;
     }
 }
