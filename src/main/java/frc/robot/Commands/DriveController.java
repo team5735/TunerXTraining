@@ -3,6 +3,8 @@ package frc.robot.Commands;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
 import com.ctre.phoenix6.swerve.SwerveRequest;
+
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 
@@ -13,6 +15,11 @@ public class DriveController extends Command {
 
     private int counter;
 
+    private double initTime;
+    private double currentTime;
+
+    private double delayBetweenLoopItterations;
+
     public DriveController(SwerveRequest.FieldCentric drive, CommandSwerveDrivetrain drivetrain) {
         this.drive = drive;
         this.drivetrain = drivetrain;
@@ -22,7 +29,9 @@ public class DriveController extends Command {
     @Override
     public void initialize() {
         System.out.println("Initializing");
-        counter = 0;
+        //counter = 0;
+
+        initTime = Timer.getFPGATimestamp();
     }
 
     @Override
@@ -30,7 +39,12 @@ public class DriveController extends Command {
         this.drive = drive.withVelocityX(-1);
         this.drivetrain.setControl(drive); 
 
-        counter++;
+
+        currentTime = Timer.getFPGATimestamp() - initTime;
+
+        System.out.println(currentTime);
+
+        //counter++;
 
         // System.out.println("Moving Forwards");
     }
@@ -40,11 +54,13 @@ public class DriveController extends Command {
         this.drive = drive.withVelocityX(0);
         this.drivetrain.setControl(drive); 
 
-        // System.out.println("Stopping with flag: " + interrupted);
+        System.out.println("Stopping with flag: " + interrupted);
     }
 
     @Override
     public boolean isFinished() {
-        return counter>305;
+        //return counter>305;
+
+        return currentTime >= 1;
     }
 }
