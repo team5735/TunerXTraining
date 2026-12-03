@@ -25,6 +25,7 @@ import frc.robot.generated.TunerConstants;
 public class Robot extends TimedRobot {
     private Command m_autonomousCommand;
     private final SwerveRequest.FieldCentric drive = new SwerveRequest.FieldCentric();
+    private final SwerveRequest.RobotCentric drive2 = new SwerveRequest.RobotCentric();
     private final RobotContainer m_robotContainer;
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
         private double MaxAngularRate = RotationsPerSecond.of(0.75).in(RadiansPerSecond); 
@@ -37,6 +38,7 @@ public class Robot extends TimedRobot {
         TunerConstants constants;
         m_robotContainer = new RobotContainer();
         setUpDriverBindings();
+        System.out.println("LKAJSDLKAJSDLKASJDLKAJSDLKAJSDLKJASLDKJLKJ");
     }
     
     public void setUpDriverBindings(){
@@ -48,32 +50,40 @@ public class Robot extends TimedRobot {
                 drive.withVelocityX(0)
                      .withVelocityY(0)
                      .withRotationalRate(MaxAngularRate)
-            ));
+                 
+        ));
+                System.out.println("A:KLSJDLKAJSD:LKAJSDLKASJD");
         rotateLeft.whileFalse(drivetrain.applyRequest(()->
                 drive.withVelocityX(0)
                      .withVelocityY(0)
                      .withRotationalRate(0)
         ));
+                System.out.println("L:KAJSDLKJALKSDJALKSDJALKSDJLKASJD");
         rotateRight.whileTrue(drivetrain.applyRequest(()->
                  drive.withVelocityX(0)
                       .withVelocityY(0)
                       .withRotationalRate(-MaxAngularRate)
         ));
+                System.out.println("KJASHDLKAJSDLKJASDLKJASLKDJASLKDJALKSD");
         rotateRight.whileFalse(drivetrain.applyRequest(()->
                 drive.withVelocityX(0)
                      .withVelocityY(0)
                      .withRotationalRate(0)
         ));
+            
+                System.out.println("KJLAHSDKJHASDKJHAJKHSDKJHASD");
             straight.whileTrue(drivetrain.applyRequest(()->
-                drive.withVelocityX(2)
+                drive2.withVelocityX(2)
                      .withVelocityY(2)
                      .withRotationalRate(0)
         ));
+                System.out.println("LKSDJFLKSAJFDLKAJSDALKSJDALKSJDAS");
             straight.whileFalse(drivetrain.applyRequest(()->
-                drive.withVelocityX(0)
+                drive2.withVelocityX(0)
                      .withVelocityY(0)
                      .withRotationalRate(0)    
             ));
+            System.out.println("KLAJSDLKAJSDLKAJSDLKJASLKDJALKSDJ");
             }
    public void distanceforTest(){
         if(driveController.x() != null){
@@ -85,6 +95,7 @@ public class Robot extends TimedRobot {
     public void robotPeriodic() {
         m_timeAndJoystickReplay.update();
         CommandScheduler.getInstance().run(); 
+        System.out.println("LKAJSDLKAJSDLKAJSDLKJASLKDJ");
     }
 
     @Override
