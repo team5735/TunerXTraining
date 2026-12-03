@@ -14,7 +14,7 @@ public class RobotContainer {
 
     private final SparkMax neoMotor = new SparkMax(neoMotorID, MotorType.kBrushless);
 
-    private final NeoMotorCommand neoMotorCommand = new NeoMotorCommand(neoMotor);
+    private final NeoMotorCommand neoMotorCommand = new NeoMotorCommand(neoMotor, joystick);
 
     // public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
 
