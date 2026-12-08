@@ -4,6 +4,7 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.subsystems.NeoMotorSubsystem;
 import frc.robot.commands.NeoMotorCommand;
 
 public class RobotContainer {
@@ -14,7 +15,9 @@ public class RobotContainer {
 
     private final SparkMax neoMotor = new SparkMax(neoMotorID, MotorType.kBrushless);
 
-    private final NeoMotorCommand neoMotorCommand = new NeoMotorCommand(neoMotor, joystick);
+    private final NeoMotorSubsystem neoMotorSubsystem = new NeoMotorSubsystem();
+
+    private final NeoMotorCommand neoMotorCommand = new NeoMotorCommand(neoMotorSubsystem);
 
     // public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
 
